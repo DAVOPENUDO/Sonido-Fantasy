@@ -1,0 +1,271 @@
+@import "tailwindcss";
+
+/* ===== SONIDO FANTASY — Design System ===== */
+
+@theme inline {
+  /* Primary palette - Updated to match Logo */
+  --color-fantasy-gold: #FFC800;
+  --color-fantasy-yellow: #FFB000;
+  --color-fantasy-amber: #FF9800;
+  --color-fantasy-black: #0A0A0A;
+  --color-fantasy-dark: #111111;
+  --color-fantasy-darker: #0D0D0D;
+  --color-fantasy-gray: #1A1A1A;
+  --color-fantasy-gray-light: #2A2A2A;
+  --color-fantasy-white: #F5F5F5;
+  --color-fantasy-muted: #999999;
+
+  /* Override Tailwind Default Yellows */
+  --color-yellow-300: #FFE066;
+  --color-yellow-400: #FFC800;
+  --color-yellow-500: #FFB000;
+  --color-yellow-600: #FF9800;
+
+  /* Fonts */
+  --font-sans: var(--font-outfit);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* ===== Base ===== */
+:root {
+  --gold-glow: 0 0 30px rgba(255, 200, 0, 0.3);
+  --gold-glow-strong: 0 0 60px rgba(255, 200, 0, 0.5);
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  background: var(--color-fantasy-black);
+  color: var(--color-fantasy-white);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ===== Selection ===== */
+::selection {
+  background: rgba(255, 200, 0, 0.3);
+  color: #fff;
+}
+
+/* ===== Focus Visible ===== */
+:focus-visible {
+  outline: 2px solid var(--color-fantasy-gold);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ===== Custom Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-fantasy-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--color-fantasy-gold), var(--color-fantasy-amber));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-fantasy-yellow);
+}
+
+/* ===== Animations ===== */
+@keyframes pulse-gold {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(255, 200, 0, 0.2);
+  }
+
+  50% {
+    box-shadow: 0 0 40px rgba(255, 200, 0, 0.5);
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes claw-slash {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: scaleX(1);
+    opacity: 0.15;
+  }
+}
+
+@keyframes grain {
+
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  10% {
+    transform: translate(-5%, -10%);
+  }
+
+  20% {
+    transform: translate(-15%, 5%);
+  }
+
+  30% {
+    transform: translate(7%, -25%);
+  }
+
+  40% {
+    transform: translate(-5%, 25%);
+  }
+
+  50% {
+    transform: translate(-15%, 10%);
+  }
+
+  60% {
+    transform: translate(15%, 0%);
+  }
+
+  70% {
+    transform: translate(0%, 15%);
+  }
+
+  80% {
+    transform: translate(3%, 35%);
+  }
+
+  90% {
+    transform: translate(-10%, 10%);
+  }
+}
+
+/* ===== Utility Classes ===== */
+.gold-text {
+  background: linear-gradient(135deg, #FFC800 0%, #FFB000 50%, #FFC800 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gold-text-shimmer {
+  background: linear-gradient(90deg, #FFC800 0%, #FFE082 25%, #FFC800 50%, #FFB000 75%, #FFC800 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+.gold-border {
+  border: 1px solid rgba(255, 200, 0, 0.2);
+}
+
+.gold-border-hover:hover {
+  border-color: rgba(255, 200, 0, 0.5);
+}
+
+.glass-dark {
+  background: rgba(17, 17, 17, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.card-gradient {
+  background: linear-gradient(145deg, rgba(26, 26, 26, 0.9) 0%, rgba(17, 17, 17, 0.95) 100%);
+}
+
+.cta-gradient {
+  background: linear-gradient(135deg, #FFC800 0%, #FFB000 100%);
+}
+
+.cta-gradient:hover {
+  background: linear-gradient(135deg, #FFB000 0%, #FFC800 100%);
+}
+
+.noise-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Diagonal claw marks background */
+.claw-marks {
+  position: relative;
+}
+
+.claw-marks::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(-45deg,
+      transparent,
+      transparent 40px,
+      rgba(255, 200, 0, 0.02) 40px,
+      rgba(255, 200, 0, 0.02) 42px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* WhatsApp pulse animation */
+.whatsapp-pulse {
+  animation: pulse-gold 2s ease-in-out infinite;
+}
+
+.whatsapp-float {
+  animation: float 3s ease-in-out infinite;
+}
